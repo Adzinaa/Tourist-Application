@@ -16,6 +16,8 @@ public class MainTest {
     @Test
     public void basicMuseumsLoad01() throws IOException {
         String filePath = prepareFilePath("01-basic-museums-load", "museums_01");
+        System.out.println("Input file path: " + filePath);
+
         emptyOutput(prepareFilePath("01-basic-museums-load", ""));
         Main.main(new String[]{PathTypes.MUSEUMS.getValue(), filePath});
         assertTrue(areFilesEqual(filePath));

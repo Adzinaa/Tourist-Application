@@ -1,0 +1,44 @@
+package org.example;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Group {
+    List<Person> members;
+    Professor guide;
+    Integer museumCode;
+    String timetable;
+
+    public Group(Integer museumCode, String timetable) {
+        this.members = new ArrayList<>();
+        this.museumCode = museumCode;
+        this.timetable = timetable;
+    }
+
+    public List<Person> getMembers() {
+        return members;
+    }
+    public Integer getMuseumCode() {
+        return museumCode;
+    }
+    public String getTimetable() {
+        return timetable;
+    }
+
+    public void addGuide(Professor guide) {
+        this.guide = guide;
+    }
+
+    public void addMember(Person member) {
+        this.members.add(member);
+    }
+
+    public void removeMember(Person member) {
+        this.members.remove(member);
+    }
+
+    public void resetGuide() {
+        this.guide = null;
+    }
+
+}
