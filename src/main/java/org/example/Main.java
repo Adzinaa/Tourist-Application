@@ -40,12 +40,12 @@ public class Main {
         return lines.subList(1, lines.size());
     }
 
-    private static void processCommands(List<String> commands, String filePath, String readingFile, String OutFile) {
+    private static void processCommands(List<String> commands, String basePath, String readingFile, String OutFile) {
         for (String command : commands) {
             String[] parts = command.split("\\|");
             String operation = parts[0].trim();
 
-            CommandFactory.executeCommand(operation, parts, filePath, readingFile, OutFile);
+            CommandFactory.executeCommand(operation, parts, basePath, readingFile, OutFile);
         }
     }
 

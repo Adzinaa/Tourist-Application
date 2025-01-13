@@ -15,6 +15,9 @@ import java.nio.file.StandardOpenOption;
 public class AddMuseum implements Command {
         @Override
         public void execute(String[] parts, String basePath, String readingFile, String outfile) {
+            Path outPath = Paths.get(outfile);
+
+        try {
             //trb sa fac un parser
             //Database database = Database.getInstance();
 
@@ -43,10 +46,9 @@ public class AddMuseum implements Command {
             //institutie coordonatoare parts[14]
             //profil principal parts[15]
             //String filePath = basePath + "/" + readingFile;
-            String outFilePath = outfile;
-            System.out.println(outFilePath);
 
-            Path outPath = Paths.get(outFilePath);
+            Database database = Database.getInstance();
+            database.addMuseum(museum);
 
             try (BufferedWriter writer = Files.newBufferedWriter(outPath,
                     StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
@@ -55,5 +57,22 @@ public class AddMuseum implements Command {
             } catch (IOException e) {
                 System.out.println("BUBA");
             }
+        } catch (IndexOutOfBoundsException | NullPointerException | NumberFormatException e) {
+            try (BufferedWriter writer = Files.newBufferedWriter(outPath, StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
+                StringBuilder outString = new StringBuilder();
+
+                for(int i = 0; i < parts.length; i++) {
+                    outString.append(parts[i]);
+                    if (i < parts.length - 1) {
+                        outString.append("|");
+                    }
+                }
+
+                writer.write("Exception: Data is broken. ## (" + outString + ")");
+                writer.newLine();
+            } catch (IOException ex) {
+                System.out.println("BUBA");
+            }
+        }
         }
     }
