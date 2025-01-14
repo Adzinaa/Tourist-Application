@@ -1,7 +1,8 @@
-package commands.groupsManagement;
+package commands.groupsManagement.guideManagement;
 
 import commands.BaseCommand;
-import commands.Command;
+import commands.groupsManagement.GroupNotExistsException;
+import commands.groupsManagement.GuideTypeException;
 import org.example.Database;
 import org.example.Group;
 import org.example.Messages;

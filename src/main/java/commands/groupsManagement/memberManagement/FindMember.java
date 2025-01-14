@@ -1,10 +1,9 @@
-package commands.groupsManagement;
+package commands.groupsManagement.memberManagement;
 
 import commands.BaseCommand;
-import commands.Command;
+import commands.groupsManagement.GroupNotExistsException;
 import org.example.Database;
 import org.example.Group;
-import org.example.Main;
 import org.example.Messages;
 import org.example.persons.Person;
 import java.io.BufferedWriter;

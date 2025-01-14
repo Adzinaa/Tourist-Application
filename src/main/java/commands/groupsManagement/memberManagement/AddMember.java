@@ -1,6 +1,8 @@
-package commands.groupsManagement;
+package commands.groupsManagement.memberManagement;
 
 import commands.BaseCommand;
+import commands.groupsManagement.GroupNotExistsException;
+import commands.groupsManagement.GroupThresholdException;
 import org.example.Database;
 import org.example.Group;
 import org.example.Messages;
@@ -14,7 +16,8 @@ public class AddMember extends BaseCommand {
     protected void handleGroupNotFound(BufferedWriter writer, Integer museumCode,
                                        String timeTable, Person person,
                                        Group mainGroup, Database database) throws Exception {
-        throw new Exception(Messages.GroupNotExistsExceptionAdd(museumCode, timeTable, person));
+        throw new GroupNotExistsException
+                (Messages.GroupNotExistsExceptionAdd(museumCode, timeTable, person));
     }
 
     @Override
@@ -25,7 +28,8 @@ public class AddMember extends BaseCommand {
             mainGroup.addMember(person);
             writer.write(Messages.AddMember(museumCode, timeTable, person));
         } else {
-            throw new GroupThresholdException(Messages.GroupThresholdException(museumCode, timeTable, person));
+            throw new GroupThresholdException
+                    (Messages.GroupThresholdException(museumCode, timeTable, person));
         }
     }
 }

@@ -1,6 +1,6 @@
 package commands;
 
-import commands.groupsManagement.PersonParser;
+import commands.groupsManagement.memberManagement.PersonParser;
 import org.example.Database;
 import org.example.Group;
 import org.example.persons.Person;

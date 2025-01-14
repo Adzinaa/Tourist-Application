@@ -1,4 +1,4 @@
-package commands.groupsManagement;
+package commands.groupsManagement.memberManagement;
 
 import org.example.persons.Person;
 

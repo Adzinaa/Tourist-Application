@@ -1,6 +1,8 @@
-package commands.groupsManagement;
+package commands.groupsManagement.memberManagement;
 
 import commands.BaseCommand;
+import commands.groupsManagement.GroupNotExistsException;
+import commands.groupsManagement.PersonNotExistsException;
 import org.example.Database;
 import org.example.Group;
 import org.example.Messages;

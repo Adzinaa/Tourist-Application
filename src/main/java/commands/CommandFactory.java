@@ -1,6 +1,11 @@
 package commands;
 
-import commands.groupsManagement.*;
+import commands.groupsManagement.guideManagement.AddGuide;
+import commands.groupsManagement.guideManagement.FindGuide;
+import commands.groupsManagement.guideManagement.RemoveGuide;
+import commands.groupsManagement.memberManagement.AddMember;
+import commands.groupsManagement.memberManagement.FindMember;
+import commands.groupsManagement.memberManagement.RemoveMember;
 import org.example.Database;
 
 import java.util.HashMap;
