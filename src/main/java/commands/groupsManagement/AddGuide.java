@@ -30,7 +30,7 @@ public class AddGuide extends BaseCommand {
         if(person instanceof Professor) {
             //verifying if we already have a guide
             if (mainGroup.getGuide() != null) {
-                writer.write(Messages.GuideExistsException(museumCode, timeTable, mainGroup.getGuide()));
+                throw new GuideExistsException(Messages.GuideExistsException(museumCode, timeTable, mainGroup.getGuide()));
             } else {
                 //adding the guide to the group
                 mainGroup.addGuide((Professor) person);
@@ -39,7 +39,7 @@ public class AddGuide extends BaseCommand {
             }
 
         } else {
-            writer.write(Messages.GuideTypeException(museumCode, timeTable, person));
+            throw new GuideTypeException(Messages.GuideTypeException(museumCode, timeTable, person));
         }
     }
 }

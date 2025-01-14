@@ -14,7 +14,7 @@ public class RemoveGuide extends BaseCommand {
     protected void handleGroupNotFound(BufferedWriter writer, Integer museumCode,
                                        String timeTable, Person person,
                                        Group mainGroup, Database database) throws Exception {
-        writer.write(Messages.GroupNotExistsExceptionRemove(museumCode, timeTable, person));
+        throw new GroupNotExistsException(Messages.GroupNotExistsExceptionRemove(museumCode, timeTable, person));
     }
 
     @Override

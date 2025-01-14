@@ -14,7 +14,7 @@ public class AddMember extends BaseCommand {
     protected void handleGroupNotFound(BufferedWriter writer, Integer museumCode,
                                        String timeTable, Person person,
                                        Group mainGroup, Database database) throws Exception {
-        writer.write(Messages.GroupNotExistsExceptionAdd(museumCode, timeTable, person));
+        throw new Exception(Messages.GroupNotExistsExceptionAdd(museumCode, timeTable, person));
     }
 
     @Override
@@ -25,7 +25,7 @@ public class AddMember extends BaseCommand {
             mainGroup.addMember(person);
             writer.write(Messages.AddMember(museumCode, timeTable, person));
         } else {
-            writer.write(Messages.GroupThresholdException(museumCode, timeTable, person));
+            throw new GroupThresholdException(Messages.GroupThresholdException(museumCode, timeTable, person));
         }
     }
 }

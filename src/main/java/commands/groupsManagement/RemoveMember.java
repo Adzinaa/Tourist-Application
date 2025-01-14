@@ -14,7 +14,8 @@ public class RemoveMember extends BaseCommand {
     protected void handleGroupNotFound(BufferedWriter writer, Integer museumCode,
                                        String timeTable, Person person,
                                        Group maingroup, Database database) throws Exception {
-        writer.write(Messages.GroupNotExistsExceptionRemove(museumCode, timeTable, person));
+        throw new GroupNotExistsException
+                (Messages.GroupNotExistsExceptionRemove(museumCode, timeTable, person));
     }
 
     @Override
@@ -23,7 +24,8 @@ public class RemoveMember extends BaseCommand {
             mainGroup.getMembers().remove(person);
             writer.write(Messages.RemoveMember(museumCode, timeTable, person));
         } else {
-            writer.write(Messages.PersonNotExistsException(museumCode, timeTable, person));
+            throw new PersonNotExistsException
+                    (Messages.PersonNotExistsException(museumCode, timeTable, person));
         }
     }
 }
