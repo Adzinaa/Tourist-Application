@@ -1,5 +1,6 @@
 package commands;
 
+import commands.groupsManagement.*;
 import org.example.Database;
 
 import java.util.HashMap;
@@ -15,6 +16,8 @@ public class CommandFactory {
         commands.put("ADD MEMBER", new AddMember());
         commands.put("REMOVE MEMBER", new RemoveMember());
         commands.put("REMOVE GUIDE", new RemoveGuide());
+        commands.put("FIND MEMBER", new FindMember());
+        commands.put("FIND GUIDE", new FindGuide());
     }
 
     public static void executeCommand(String command, String[] parts,

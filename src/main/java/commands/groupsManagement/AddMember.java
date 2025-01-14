@@ -1,10 +1,10 @@
-package commands;
+package commands.groupsManagement;
 
+import commands.BaseCommand;
 import org.example.Database;
 import org.example.Group;
 import org.example.Messages;
 import org.example.persons.Person;
-import org.example.persons.Professor;
 
 import java.io.BufferedWriter;
 

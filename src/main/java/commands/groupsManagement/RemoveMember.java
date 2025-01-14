@@ -1,5 +1,6 @@
-package commands;
+package commands.groupsManagement;
 
+import commands.BaseCommand;
 import org.example.Database;
 import org.example.Group;
 import org.example.Messages;
@@ -7,18 +8,22 @@ import org.example.persons.Person;
 
 import java.io.BufferedWriter;
 
-public class RemoveGuide extends BaseCommand {
+public class RemoveMember extends BaseCommand {
 
     @Override
     protected void handleGroupNotFound(BufferedWriter writer, Integer museumCode,
                                        String timeTable, Person person,
-                                       Group mainGroup, Database database) throws Exception {
+                                       Group maingroup, Database database) throws Exception {
         writer.write(Messages.GroupNotExistsExceptionRemove(museumCode, timeTable, person));
     }
 
     @Override
     protected void executeSpecific(BufferedWriter writer, Group mainGroup, Integer museumCode, String timeTable, Person person) throws Exception {
-        mainGroup.resetGuide();
-        writer.write(Messages.RemoveGuide(museumCode, timeTable, person));
+        if (mainGroup.getMembers().contains(person)) {
+            mainGroup.getMembers().remove(person);
+            writer.write(Messages.RemoveMember(museumCode, timeTable, person));
+        } else {
+            writer.write(Messages.PersonNotExistsException(museumCode, timeTable, person));
+        }
     }
 }

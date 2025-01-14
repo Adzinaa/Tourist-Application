@@ -1,29 +1,25 @@
-package commands;
+package commands.groupsManagement;
 
+import commands.BaseCommand;
 import org.example.Database;
 import org.example.Group;
-import org.example.Main;
 import org.example.Messages;
 import org.example.persons.Person;
 
 import java.io.BufferedWriter;
 
-public class RemoveMember extends BaseCommand {
+public class RemoveGuide extends BaseCommand {
 
     @Override
     protected void handleGroupNotFound(BufferedWriter writer, Integer museumCode,
                                        String timeTable, Person person,
-                                       Group maingroup, Database database) throws Exception {
+                                       Group mainGroup, Database database) throws Exception {
         writer.write(Messages.GroupNotExistsExceptionRemove(museumCode, timeTable, person));
     }
 
     @Override
     protected void executeSpecific(BufferedWriter writer, Group mainGroup, Integer museumCode, String timeTable, Person person) throws Exception {
-        if (mainGroup.getMembers().contains(person)) {
-            mainGroup.getMembers().remove(person);
-            writer.write(Messages.RemoveMember(museumCode, timeTable, person));
-        } else {
-            writer.write(Messages.PersonNotExistsException(museumCode, timeTable, person));
-        }
+        mainGroup.resetGuide();
+        writer.write(Messages.RemoveGuide(museumCode, timeTable, person));
     }
 }

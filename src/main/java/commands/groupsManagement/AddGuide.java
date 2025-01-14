@@ -1,5 +1,6 @@
-package commands;
+package commands.groupsManagement;
 
+import commands.BaseCommand;
 import org.example.Database;
 import org.example.Group;
 import org.example.Messages;
@@ -7,10 +8,6 @@ import org.example.persons.Person;
 import org.example.persons.Professor;
 
 import java.io.BufferedWriter;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 
 public class AddGuide extends BaseCommand {
 
@@ -18,8 +15,10 @@ public class AddGuide extends BaseCommand {
     protected void handleGroupNotFound(BufferedWriter writer, Integer museumCode,
                                        String timeTable, Person person,
                                        Group mainGroup, Database database) throws Exception {
+        //creating a new group and adding it to the database
         mainGroup = new Group(museumCode, timeTable);
         database.addGroup(mainGroup);
+
         executeSpecific(writer, mainGroup, museumCode, timeTable, person);
     }
 
@@ -27,13 +26,15 @@ public class AddGuide extends BaseCommand {
     protected void executeSpecific(BufferedWriter writer, Group mainGroup,
                                    Integer museumCode, String timeTable,
                                    Person person) throws Exception {
+        //the guide has to be a professor
         if(person instanceof Professor) {
-            //we verify if we already have a guide
+            //verifying if we already have a guide
             if (mainGroup.getGuide() != null) {
                 writer.write(Messages.GuideExistsException(museumCode, timeTable, mainGroup.getGuide()));
             } else {
-                //adding the guide
+                //adding the guide to the group
                 mainGroup.addGuide((Professor) person);
+                //trb sa gestionez exceptiile
                 writer.write(Messages.AddGuide(museumCode, timeTable, person));
             }
 

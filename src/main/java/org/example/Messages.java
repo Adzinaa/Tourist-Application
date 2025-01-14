@@ -2,6 +2,8 @@ package org.example;
 
 import org.example.persons.Person;
 
+import java.sql.Statement;
+
 public class Messages {
     public static String GuideExistsException(Integer museumCode, String timeTable, Person person) {
         return museumCode + " ## " + timeTable + " ## GuideExistsException: Guide " +
@@ -16,6 +18,11 @@ public class Messages {
     public static String GroupNotExistsExceptionRemove(Integer museumCode, String timeTable, Person person) {
         return museumCode + " ## " + timeTable + " ## GroupNotExistsException: Group" +
                 " does not exist. ## (removed member: " + person.toString() + ")";
+    }
+
+    public static String GroupNotExistsException(Integer museumCode, String timeTable) {
+        return museumCode + " ## " + timeTable + " ## GroupNotExistsException: Group" +
+                " does not exist.";
     }
 
     public static String GroupNotExistsExceptionAdd(Integer museumCode, String timeTable, Person person) {
@@ -47,5 +54,9 @@ public class Messages {
 
     public static String AddGuide(Integer museumCode, String timeTable, Person person) {
         return museumCode + " ## " + timeTable + " ## new guide: " + person.toString();
+    }
+
+    public static String PersonFound(Integer museumCode, String timeTable) {
+        return museumCode + " ## " + timeTable + " ## ";
     }
 }
