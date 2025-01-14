@@ -18,9 +18,11 @@ public class Group {
     public List<Person> getMembers() {
         return members;
     }
+
     public Integer getMuseumCode() {
         return museumCode;
     }
+
     public String getTimetable() {
         return timetable;
     }
@@ -39,6 +41,10 @@ public class Group {
 
     public void resetGuide() {
         this.guide = null;
+    }
+
+    public int getGroupSize() {
+        return members.size();
     }
 
 }

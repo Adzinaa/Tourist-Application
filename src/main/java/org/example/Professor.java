@@ -4,8 +4,10 @@ public class Professor extends Person {
     int experience;
     String school;
 
-    public Professor(String surname, String name, String role) {
-        super(surname, name, role);
+    public Professor(String surname, String name, String role, String email, Integer age, Integer experience, String school) {
+        super(surname, name, role, email, age);
+        this.experience = experience;
+        this.school = school;
     }
 
     public int getExperience() {
@@ -22,5 +24,10 @@ public class Professor extends Person {
 
     public void setSchool(String school) {
         this.school = school;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + ", school=" + school + ", experience=" + experience;
     }
 }

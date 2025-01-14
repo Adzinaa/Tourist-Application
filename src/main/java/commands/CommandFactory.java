@@ -11,7 +11,9 @@ public class CommandFactory {
     static {
         //NU UOIDAT SA SCHIMBI GRADLE.BUILD CA L AI SCHIMBATTTT
         commands.put("ADD MUSEUM", new AddMuseum());
-        //commands.put("ADD MEMBER ")
+        commands.put("ADD GUIDE", new AddGuide());
+        commands.put("ADD MEMBER", new AddMember());
+        commands.put("REMOVE MEMBER", new RemoveMember());
     }
 
     public static void executeCommand(String command, String[] parts,

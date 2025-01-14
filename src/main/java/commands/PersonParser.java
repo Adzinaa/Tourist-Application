@@ -1,0 +1,20 @@
+package commands;
+
+import org.example.Person;
+
+import static org.example.PersonFactory.createPerson;
+
+public class PersonParser {
+    public static Person parsePerson(String[] parts) {
+        String surname = parts[1];
+        String name = parts[2];
+        String job = parts[3];
+        Integer age = Integer.parseInt(parts[4]);
+        String email = parts[5];
+        String school = parts[6];
+        Integer yearOrExperience = Integer.parseInt(parts[7]);
+        String role = parts[8];
+
+        return createPerson(surname, name, job, email, age, yearOrExperience, role, school);
+    }
+}
