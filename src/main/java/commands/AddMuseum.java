@@ -14,13 +14,11 @@ import java.nio.file.StandardOpenOption;
 
 public class AddMuseum implements Command {
         @Override
-        public void execute(String[] parts, String basePath, String readingFile, String outfile) {
+        public void execute(String[] parts, String basePath, String readingFile, String outfile, Database database) {
             Path outPath = Paths.get(outfile);
 
         try {
             //trb sa fac un parser
-            //Database database = Database.getInstance();
-
             long code = Long.parseLong(parts[1]);
             String name = parts[2];
             long supervisorCode = Long.parseLong(parts[14]);
@@ -47,7 +45,6 @@ public class AddMuseum implements Command {
             //profil principal parts[15]
             //String filePath = basePath + "/" + readingFile;
 
-            Database database = Database.getInstance();
             database.addMuseum(museum);
 
             try (BufferedWriter writer = Files.newBufferedWriter(outPath,
@@ -57,6 +54,7 @@ public class AddMuseum implements Command {
             } catch (IOException e) {
                 System.out.println("BUBA");
             }
+
         } catch (IndexOutOfBoundsException | NullPointerException | NumberFormatException e) {
             try (BufferedWriter writer = Files.newBufferedWriter(outPath, StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
                 StringBuilder outString = new StringBuilder();

@@ -11,13 +11,14 @@ public class CommandFactory {
     static {
         //NU UOIDAT SA SCHIMBI GRADLE.BUILD CA L AI SCHIMBATTTT
         commands.put("ADD MUSEUM", new AddMuseum());
+        //commands.put("ADD MEMBER ")
     }
 
     public static void executeCommand(String command, String[] parts,
-                                      String basePath, String readingFile, String outFilename) {
+                                      String basePath, String readingFile, String outFilename, Database database) {
         Command cmd = commands.get(command);
         if (cmd != null) {
-            cmd.execute(parts, basePath, readingFile, outFilename);
+            cmd.execute(parts, basePath, readingFile, outFilename, database);
         } else {
             //checking if everything is all right
             System.err.println("UNKNOWN COMMAND: " + command);

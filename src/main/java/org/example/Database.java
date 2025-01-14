@@ -11,7 +11,7 @@ public class Database {
     private Set<Museum> museums;
     private Set<Group> groups;
 
-    private Database() {
+    protected Database() {
         museums = new HashSet<>();
         groups = new HashSet<>();
     }
@@ -22,6 +22,10 @@ public class Database {
             databaseInstance = new Database();
         }
         return databaseInstance;
+    }
+
+    public static synchronized void resetInstance() {
+        databaseInstance = null;
     }
 
     public void addMuseum(Museum museum) {

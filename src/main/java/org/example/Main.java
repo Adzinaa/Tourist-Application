@@ -12,6 +12,9 @@ public class Main {
         //the filepath to the tests
         String testName = args[0];
         String basePath = "src/main/resources/" + testName;
+        //at every new test we reset the Database to get a new one
+        Database.resetInstance();
+        Database database = Database.getInstance();
 
         switch (args.length) {
             case 2:
@@ -21,7 +24,7 @@ public class Main {
 
                 try {
                     List<String> commands = readCommands(filePath);
-                    processCommands(commands, basePath, readingFile, OutFile);
+                    processCommands(commands, basePath, readingFile, OutFile, database);
 
                 } catch (Exception e) {
                     System.err.println("ERROR reading input file " + e.getMessage());
@@ -40,12 +43,12 @@ public class Main {
         return lines.subList(1, lines.size());
     }
 
-    private static void processCommands(List<String> commands, String basePath, String readingFile, String OutFile) {
+    private static void processCommands(List<String> commands, String basePath, String readingFile, String OutFile, Database database) {
         for (String command : commands) {
             String[] parts = command.split("\\|");
             String operation = parts[0].trim();
 
-            CommandFactory.executeCommand(operation, parts, basePath, readingFile, OutFile);
+            CommandFactory.executeCommand(operation, parts, basePath, readingFile, OutFile, database);
         }
     }
 
