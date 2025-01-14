@@ -2,6 +2,7 @@ package commands;
 
 import org.example.Database;
 import org.example.Group;
+import org.example.Messages;
 import org.example.persons.Person;
 import org.example.persons.Professor;
 
@@ -42,21 +43,17 @@ public class AddGuide implements Command {
 
                 //we verify if we already have a guide
                 if (mainGroup.getGuide() != null) {
-                    writer.write(museumCode + " ## " + timeTable + " ## GuideExistsException: Guide " +
-                            "already exists. ## (new guide: " + mainGroup.getGuide().toString() + ")");
-                    writer.newLine();
+                    writer.write(Messages.GuideExistsException(museumCode, timeTable, mainGroup.getGuide()));
                 } else {
                     //adding the guide
                     mainGroup.addGuide((Professor) guide);
-                    writer.write(museumCode + " ## " + timeTable + " ## new guide: " + guide.toString());
-                    writer.newLine();
+                    writer.write(Messages.AddGuide(museumCode, timeTable, guide));
                 }
 
             } else {
-                    writer.write(museumCode + " ## " + timeTable + " ## GuideTypeException: Guide must be a professor. ## (new guide: "
-                            + guide.toString() + ")");
-                    writer.newLine();
+                    writer.write(Messages.GuideTypeException(museumCode, timeTable, guide));
                 }
+            writer.newLine();
 
         } catch (Exception e) {
 

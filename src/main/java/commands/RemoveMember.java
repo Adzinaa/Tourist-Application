@@ -2,6 +2,7 @@ package commands;
 
 import org.example.Database;
 import org.example.Group;
+import org.example.Messages;
 import org.example.persons.Person;
 
 import java.io.BufferedWriter;
@@ -34,10 +35,14 @@ public class RemoveMember implements Command {
             if (mainGroup != null) {
                 if(mainGroup.getMembers().contains(member)) {
                     mainGroup.getMembers().remove(member);
-                    writer.write(museumCode + " ## " + timeTable + " ## removed member: " + member.toString());
-                    writer.newLine();
+                    writer.write(Messages.RemoveMember(museumCode, timeTable, member));
+                } else {
+                    writer.write(Messages.PersonNotExistsException(museumCode, timeTable, member));
                 }
+            } else {
+                writer.write(Messages.GroupNotExistsExceptionRemove(museumCode, timeTable, member));
             }
+            writer.newLine();
 
         } catch (IOException e) {
             System.out.println("BUBA");

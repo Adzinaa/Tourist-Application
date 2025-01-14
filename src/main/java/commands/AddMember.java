@@ -2,6 +2,7 @@ package commands;
 
 import org.example.Database;
 import org.example.Group;
+import org.example.Messages;
 import org.example.persons.Person;
 
 import java.io.BufferedWriter;
@@ -30,11 +31,17 @@ public class AddMember implements Command {
         try(BufferedWriter writer = Files.newBufferedWriter(outPath,
                 StandardOpenOption.APPEND, StandardOpenOption.CREATE)) {
 
-            if (mainGroup != null && mainGroup.getGroupSize() < 10) {
-                mainGroup.addMember(member);
-                writer.write(museumCode + " ## " + timeTable + " ## new member: " + member.toString());
-                writer.newLine();
+            if (mainGroup != null) {
+                if (mainGroup.getGroupSize() < 10) {
+                    mainGroup.addMember(member);
+                    writer.write(Messages.AddMember(museumCode, timeTable, member));
+                } else {
+                    writer.write(Messages.GroupThresholdException(museumCode, timeTable, member));
+                }
+            } else {
+                writer.write(Messages.GroupNotExistsExceptionAdd(museumCode, timeTable, member));
             }
+            writer.newLine();
 
         } catch (Exception e) {
             System.out.println("BUBAAAA");

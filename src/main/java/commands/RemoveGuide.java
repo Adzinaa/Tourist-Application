@@ -2,6 +2,7 @@ package commands;
 
 import org.example.Database;
 import org.example.Group;
+import org.example.Messages;
 import org.example.persons.Person;
 
 import java.io.BufferedWriter;
@@ -32,17 +33,14 @@ public class RemoveGuide implements Command {
         try (BufferedWriter writer = Files.newBufferedWriter(outPath,
                 StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
 
-            //seeing if we have a group from witvh to remove
+            //seeing if we have a group from with to remove
             if(mainGroup == null) {
-                writer.write(
-                        museumCode + " ## " + timeTable
-                                + " ##  GroupNotExistsException: Group does not exist." +
-                                " ## (removed member: " + searchedGuide.toString() + ")");
+                writer.write(Messages.GroupNotExistsExceptionRemove(museumCode, timeTable, searchedGuide));
                 writer.newLine();
             } else {
                 //removing the guide
                 mainGroup.resetGuide();
-                writer.write(museumCode + " ## " + timeTable + " ## removed guide: " + searchedGuide.toString());
+                writer.write(Messages.RemoveGuide(museumCode, timeTable, searchedGuide));
                 writer.newLine();
             }
 
