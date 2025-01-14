@@ -2,8 +2,7 @@ package commands;
 
 import org.example.Database;
 import org.example.Group;
-import org.example.Person;
-import org.example.Professor;
+import org.example.persons.Person;
 
 import java.io.BufferedWriter;
 import java.nio.file.Files;

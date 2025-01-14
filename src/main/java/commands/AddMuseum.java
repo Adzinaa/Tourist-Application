@@ -3,7 +3,6 @@ package commands;
 import org.example.Database;
 import org.example.Location;
 import org.example.Museum;
-import org.example.Person;
 
 import java.io.BufferedWriter;
 import java.io.IOException;

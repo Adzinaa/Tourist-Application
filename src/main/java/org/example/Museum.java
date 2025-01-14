@@ -1,5 +1,7 @@
 package org.example;
 
+import org.example.persons.Person;
+
 public class Museum {
     String name;
     long code;

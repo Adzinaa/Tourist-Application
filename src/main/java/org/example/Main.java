@@ -5,10 +5,11 @@ import commands.CommandFactory;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         //the filepath to the tests
         String testName = args[0];
         String basePath = "src/main/resources/" + testName;
@@ -18,23 +19,37 @@ public class Main {
 
         switch (args.length) {
             case 2:
-                String readingFile = args[1] + ".in";
-                String OutFile = args[1] + ".out";
-                String filePath = args[1] + ".in";
-
-                try {
-                    List<String> commands = readCommands(filePath);
-                    processCommands(commands, basePath, readingFile, OutFile, database);
-
-                } catch (Exception e) {
-                    System.err.println("ERROR reading input file " + e.getMessage());
-                }
-
+                handleSingleFile(args[1], basePath, database);
                 break;
 
             case 4:
-                // mai am mai multe fisiere de citit
+                handleMultipleFiles(args, basePath, database);
                 break;
+        }
+    }
+
+    private static void handleSingleFile(String fileName, String basePath, Database database) throws IOException {
+        String readingFile = fileName + ".in";
+        String outFile = fileName + ".out";
+
+        List<String> commands = readCommands(readingFile);
+        processCommands(commands, basePath, readingFile, outFile, database);
+    }
+
+    private static void handleMultipleFiles(String[] args, String basePath, Database database) throws IOException {
+        List<String> filePaths = new ArrayList<>();
+
+        for (int i = 1; i < args.length; i++) {
+            filePaths.add(args[i]);
+        }
+
+        for (String filePath : filePaths) {
+            //System.out.println("Processing file: " + filePath);
+            String readingFile = filePath + ".in";
+            String outFile = filePath + ".out";
+
+            List<String> commands = readCommands(readingFile);
+            processCommands(commands, basePath, readingFile, outFile, database);
         }
     }
 

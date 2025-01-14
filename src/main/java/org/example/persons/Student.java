@@ -1,4 +1,4 @@
-package org.example;
+package org.example.persons;
 
 public class Student extends Person {
     String school;

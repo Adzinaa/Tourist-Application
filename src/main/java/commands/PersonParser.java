@@ -1,8 +1,8 @@
 package commands;
 
-import org.example.Person;
+import org.example.persons.Person;
 
-import static org.example.PersonFactory.createPerson;
+import static org.example.persons.PersonFactory.createPerson;
 
 public class PersonParser {
     public static Person parsePerson(String[] parts) {

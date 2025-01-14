@@ -1,4 +1,4 @@
-package org.example;
+package org.example.persons;
 
 public class Person {
     String surname;

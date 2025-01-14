@@ -1,5 +1,8 @@
 package org.example;
 
+import org.example.persons.Person;
+import org.example.persons.Professor;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,6 +32,10 @@ public class Group {
 
     public void addGuide(Professor guide) {
         this.guide = guide;
+    }
+
+    public Professor getGuide() {
+        return guide;
     }
 
     public void addMember(Person member) {

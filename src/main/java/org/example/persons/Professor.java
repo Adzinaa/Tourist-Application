@@ -1,4 +1,4 @@
-package org.example;
+package org.example.persons;
 
 public class Professor extends Person {
     int experience;

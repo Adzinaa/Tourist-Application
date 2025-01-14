@@ -2,16 +2,14 @@ package commands;
 
 import org.example.Database;
 import org.example.Group;
-import org.example.Person;
-import org.example.Professor;
+import org.example.persons.Person;
+import org.example.persons.Professor;
 
 import java.io.BufferedWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
-
-import static org.example.PersonFactory.createPerson;
 
 public class AddGuide implements Command {
     @Override
@@ -39,12 +37,26 @@ public class AddGuide implements Command {
 
         try (BufferedWriter writer = Files.newBufferedWriter(outPath,
                 StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
-
+            //first we verify is we want to add the guide as a student
             if (guide instanceof Professor) {
-                mainGroup.addGuide((Professor) guide);
-                writer.write(museumCode + " ## " + timeTable + " ## new guide: " + guide.toString());
-                writer.newLine();
-            }
+
+                //we verify if we already have a guide
+                if (mainGroup.getGuide() != null) {
+                    writer.write(museumCode + " ## " + timeTable + " ## GuideExistsException: Guide " +
+                            "already exists. ## (new guide: " + mainGroup.getGuide().toString() + ")");
+                    writer.newLine();
+                } else {
+                    //adding the guide
+                    mainGroup.addGuide((Professor) guide);
+                    writer.write(museumCode + " ## " + timeTable + " ## new guide: " + guide.toString());
+                    writer.newLine();
+                }
+
+            } else {
+                    writer.write(museumCode + " ## " + timeTable + " ## GuideTypeException: Guide must be a professor. ## (new guide: "
+                            + guide.toString() + ")");
+                    writer.newLine();
+                }
 
         } catch (Exception e) {
 

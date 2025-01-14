@@ -14,6 +14,7 @@ public class CommandFactory {
         commands.put("ADD GUIDE", new AddGuide());
         commands.put("ADD MEMBER", new AddMember());
         commands.put("REMOVE MEMBER", new RemoveMember());
+        commands.put("REMOVE GUIDE", new RemoveGuide());
     }
 
     public static void executeCommand(String command, String[] parts,
