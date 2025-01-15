@@ -2,6 +2,8 @@ package org.example;
 
 import org.example.persons.Person;
 
+import java.io.BufferedWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -98,15 +100,17 @@ public class Museum implements Subject{
     }
 
     @Override
-    public void notifyObservers(String message) {
+    public void notifyObservers(String message, BufferedWriter writer) throws IOException{
         for (Observer guide : guides) {
             guide.update(message);
+            writer.write(message);
+            writer.newLine();
         }
     }
 
-    public void addEvent(String organizerMessage) {
-        String message = "To: " + email + " ## Message: " + name + " (" + code + ") " + organizerMessage;
-        notifyObservers(message);
+    public void addEvent(String organizerMessage, Group group, BufferedWriter writer) throws IOException {
+        String message = "To: " + group.getGuide().getEmail() + " ## Message: " + name + " (" + code + ") " + organizerMessage;
+        notifyObservers(message, writer);
     }
 
     @Override

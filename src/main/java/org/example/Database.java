@@ -61,4 +61,13 @@ public class Database {
         return null;
     }
 
+    public Group getGroupByMuseumCode(Integer museumCode) {
+        for (Group group : groups) {
+            if (group.getMuseumCode().equals(museumCode)) {
+                return group;
+            }
+        }
+        return null;
+    }
+
 }
