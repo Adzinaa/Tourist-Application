@@ -1,11 +1,9 @@
 package commands.groupsManagement.guideManagement;
 
-import commands.BaseCommand;
-import commands.groupsManagement.GuideExistsException;
-import commands.groupsManagement.GuideTypeException;
-import org.example.Database;
-import org.example.Group;
-import org.example.Messages;
+import commands.groupsManagement.BaseCommand;
+import commands.groupsManagement.exceptions.GuideExistsException;
+import commands.groupsManagement.exceptions.GuideTypeException;
+import org.example.*;
 import org.example.persons.Person;
 import org.example.persons.Professor;
 
@@ -21,13 +19,15 @@ public class AddGuide extends BaseCommand {
         mainGroup = new Group(museumCode, timeTable);
         database.addGroup(mainGroup);
 
-        executeSpecific(writer, mainGroup, museumCode, timeTable, person);
+        executeSpecific(writer, mainGroup, museumCode, timeTable, person, database);
     }
 
     @Override
     protected void executeSpecific(BufferedWriter writer, Group mainGroup,
                                    Integer museumCode, String timeTable,
-                                   Person person) throws Exception {
+                                   Person person, Database database) throws Exception {
+       Museum museum = database.getMuseumByCode(museumCode);
+
         //the guide has to be a professor
         if(person instanceof Professor) {
             //verifying if we already have a guide
@@ -35,11 +35,9 @@ public class AddGuide extends BaseCommand {
                 throw new GuideExistsException(Messages.GuideExistsException(museumCode, timeTable, mainGroup.getGuide()));
             } else {
                 //adding the guide to the group
-                mainGroup.addGuide((Professor) person);
-                //trb sa gestionez exceptiile
+                mainGroup.addGuide((Professor) person, museum);
                 writer.write(Messages.AddGuide(museumCode, timeTable, person));
             }
-
         } else {
             throw new GuideTypeException(Messages.GuideTypeException(museumCode, timeTable, person));
         }

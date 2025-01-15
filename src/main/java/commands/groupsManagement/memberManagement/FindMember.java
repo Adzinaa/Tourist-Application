@@ -1,7 +1,7 @@
 package commands.groupsManagement.memberManagement;
 
-import commands.BaseCommand;
-import commands.groupsManagement.GroupNotExistsException;
+import commands.groupsManagement.BaseCommand;
+import commands.groupsManagement.exceptions.GroupNotExistsException;
 import org.example.Database;
 import org.example.Group;
 import org.example.Messages;
@@ -20,7 +20,7 @@ public class FindMember extends BaseCommand {
     @Override
     protected void executeSpecific(BufferedWriter writer, Group mainGroup,
                                    Integer museumCode, String timeTable,
-                                   Person person) throws Exception {
+                                   Person person, Database database) throws Exception {
         if(mainGroup.getMembers().contains(person)) {
             writer.write(Messages.PersonFound(museumCode, timeTable) + "member found: " + person.toString());
         } else {

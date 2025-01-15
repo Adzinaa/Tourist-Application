@@ -1,8 +1,8 @@
 package commands.groupsManagement.memberManagement;
 
-import commands.BaseCommand;
-import commands.groupsManagement.GroupNotExistsException;
-import commands.groupsManagement.GroupThresholdException;
+import commands.groupsManagement.BaseCommand;
+import commands.groupsManagement.exceptions.GroupNotExistsException;
+import commands.groupsManagement.exceptions.GroupThresholdException;
 import org.example.Database;
 import org.example.Group;
 import org.example.Messages;
@@ -23,7 +23,7 @@ public class AddMember extends BaseCommand {
     @Override
     protected void executeSpecific(BufferedWriter writer, Group mainGroup,
                                    Integer museumCode, String timeTable,
-                                   Person person) throws Exception {
+                                   Person person, Database database) throws Exception {
         if(mainGroup.getGroupSize() < 10) {
             mainGroup.addMember(person);
             writer.write(Messages.AddMember(museumCode, timeTable, person));

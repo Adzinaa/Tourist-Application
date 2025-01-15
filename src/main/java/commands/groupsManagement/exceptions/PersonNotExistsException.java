@@ -1,4 +1,4 @@
-package commands.groupsManagement;
+package commands.groupsManagement.exceptions;
 
 public class PersonNotExistsException extends RuntimeException {
     public PersonNotExistsException(String message) {

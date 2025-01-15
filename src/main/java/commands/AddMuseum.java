@@ -15,6 +15,7 @@ public class AddMuseum implements Command {
         @Override
         public void execute(String[] parts, String basePath, String readingFile, String outfile, Database database) {
             Path outPath = Paths.get(outfile);
+            database = Database.getInstance();
 
         try {
             //trb sa fac un parser
@@ -42,7 +43,6 @@ public class AddMuseum implements Command {
             //am nume director parts[13] dar nu stiu ce sa fac cu el
             //institutie coordonatoare parts[14]
             //profil principal parts[15]
-            //String filePath = basePath + "/" + readingFile;
 
             database.addMuseum(museum);
 
@@ -55,7 +55,10 @@ public class AddMuseum implements Command {
             }
 
         } catch (IndexOutOfBoundsException | NullPointerException | NumberFormatException e) {
-            try (BufferedWriter writer = Files.newBufferedWriter(outPath, StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
+            try (BufferedWriter writer = Files.newBufferedWriter
+                    (outPath, StandardOpenOption.CREATE,
+                            StandardOpenOption.APPEND)) {
+
                 StringBuilder outString = new StringBuilder();
 
                 for(int i = 0; i < parts.length; i++) {

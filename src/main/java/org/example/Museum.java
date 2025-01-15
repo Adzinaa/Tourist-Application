@@ -2,7 +2,10 @@ package org.example;
 
 import org.example.persons.Person;
 
-public class Museum {
+import java.util.ArrayList;
+import java.util.List;
+
+public class Museum implements Subject{
     String name;
     long code;
     long supervisorCode;
@@ -16,7 +19,10 @@ public class Museum {
     String url;
     String profile;
 
-    public Museum(String name, Long code, Long supervisorCode, Location location) {
+    //for events(Observer Design Pattern)
+    private List<Observer> guides = new ArrayList<>();
+
+    public Museum (String name, Long code, Long supervisorCode, Location location) {
         this.name = name;
         this.code = code;
         this.supervisorCode = supervisorCode;
@@ -79,6 +85,28 @@ public class Museum {
         if (email != null && !email.isEmpty()) {
             this.email = email;
         }
+    }
+
+    @Override
+    public void registerObserver(Observer observer) {
+        guides.add(observer);
+    }
+
+    @Override
+    public void removeObserver(Observer observer) {
+        guides.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers(String message) {
+        for (Observer guide : guides) {
+            guide.update(message);
+        }
+    }
+
+    public void addEvent(String organizerMessage) {
+        String message = "To: " + email + " ## Message: " + name + " (" + code + ") " + organizerMessage;
+        notifyObservers(message);
     }
 
     @Override

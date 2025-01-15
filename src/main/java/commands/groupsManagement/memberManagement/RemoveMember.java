@@ -1,8 +1,8 @@
 package commands.groupsManagement.memberManagement;
 
-import commands.BaseCommand;
-import commands.groupsManagement.GroupNotExistsException;
-import commands.groupsManagement.PersonNotExistsException;
+import commands.groupsManagement.BaseCommand;
+import commands.groupsManagement.exceptions.GroupNotExistsException;
+import commands.groupsManagement.exceptions.PersonNotExistsException;
 import org.example.Database;
 import org.example.Group;
 import org.example.Messages;
@@ -21,9 +21,11 @@ public class RemoveMember extends BaseCommand {
     }
 
     @Override
-    protected void executeSpecific(BufferedWriter writer, Group mainGroup, Integer museumCode, String timeTable, Person person) throws Exception {
+    protected void executeSpecific(BufferedWriter writer, Group mainGroup,
+                                   Integer museumCode, String timeTable,
+                                   Person person, Database database) throws Exception {
         if (mainGroup.getMembers().contains(person)) {
-            mainGroup.getMembers().remove(person);
+            mainGroup.removeMember(person);
             writer.write(Messages.RemoveMember(museumCode, timeTable, person));
         } else {
             throw new PersonNotExistsException

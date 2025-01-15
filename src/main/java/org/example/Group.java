@@ -30,8 +30,11 @@ public class Group {
         return timetable;
     }
 
-    public void addGuide(Professor guide) {
+    public void addGuide(Professor guide, Museum museum) {
         this.guide = guide;
+
+        if(museum != null)
+            museum.registerObserver(guide);
     }
 
     public Professor getGuide() {
@@ -46,7 +49,8 @@ public class Group {
         this.members.remove(member);
     }
 
-    public void resetGuide() {
+    public void resetGuide(Museum museum) {
+        museum.removeObserver(this.guide);
         this.guide = null;
     }
 

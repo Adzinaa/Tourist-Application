@@ -23,6 +23,7 @@ public class CommandFactory {
         commands.put("REMOVE GUIDE", new RemoveGuide());
         commands.put("FIND MEMBER", new FindMember());
         commands.put("FIND GUIDE", new FindGuide());
+        commands.put("ADD EVENT", new AddEvent());
     }
 
     public static void executeCommand(String command, String[] parts,

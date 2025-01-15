@@ -1,6 +1,8 @@
 package org.example.persons;
 
-public class Professor extends Person {
+import org.example.Observer;
+
+public class Professor extends Person implements Observer {
     int experience;
     String school;
 
@@ -29,5 +31,10 @@ public class Professor extends Person {
     @Override
     public String toString() {
         return super.toString() + ", school=" + school + ", experience=" + experience;
+    }
+
+    @Override
+    public void update(String message) {
+        System.out.println(message);
     }
 }

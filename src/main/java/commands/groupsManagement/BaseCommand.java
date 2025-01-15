@@ -1,6 +1,6 @@
-package commands;
+package commands.groupsManagement;
 
-import commands.groupsManagement.memberManagement.PersonParser;
+import commands.Command;
 import org.example.Database;
 import org.example.Group;
 import org.example.persons.Person;
@@ -40,7 +40,7 @@ public abstract class BaseCommand implements Command {
                 if (mainGroup == null) {
                     handleGroupNotFound(writer, museumCode, timeTable, person, mainGroup, database);
                 } else {
-                    executeSpecific(writer, mainGroup, museumCode, timeTable, person);
+                    executeSpecific(writer, mainGroup, museumCode, timeTable, person, database);
                 }
             } catch (Exception e) {
                 writer.write(e.getMessage());
@@ -58,5 +58,5 @@ public abstract class BaseCommand implements Command {
 
     protected abstract void executeSpecific(BufferedWriter writer, Group mainGroup,
                                             Integer museumCode, String timeTable,
-                                            Person person) throws Exception;
+                                            Person person, Database database) throws Exception;
 }

@@ -1,8 +1,8 @@
 package commands.groupsManagement.guideManagement;
 
-import commands.BaseCommand;
-import commands.groupsManagement.GroupNotExistsException;
-import commands.groupsManagement.GuideTypeException;
+import commands.groupsManagement.BaseCommand;
+import commands.groupsManagement.exceptions.GroupNotExistsException;
+import commands.groupsManagement.exceptions.GuideTypeException;
 import org.example.Database;
 import org.example.Group;
 import org.example.Messages;
@@ -21,7 +21,8 @@ public class FindGuide extends BaseCommand {
 
     @Override
     protected void executeSpecific(BufferedWriter writer, Group mainGroup,
-                                   Integer museumCode, String timeTable, Person person) throws Exception {
+                                   Integer museumCode, String timeTable,
+                                   Person person, Database database) throws Exception {
         if(person instanceof Person) {
             if(mainGroup.getGuide().equals(person)) {
                 writer.write(Messages.PersonFound(museumCode, timeTable) +
