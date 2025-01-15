@@ -50,7 +50,8 @@ public class Group {
     }
 
     public void resetGuide(Museum museum) {
-        museum.removeObserver(this.guide);
+        if(museum != null)
+            museum.removeObserver(this.guide);
         this.guide = null;
     }
 
