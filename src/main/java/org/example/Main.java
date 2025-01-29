@@ -17,6 +17,7 @@ public class Main {
         Database.resetInstance();
         Database database = Database.getInstance();
 
+        //switch logic based on the number of arguments passed
         switch (args.length) {
             case 2:
                 handleSingleFile(args[1], basePath, database);
@@ -28,6 +29,7 @@ public class Main {
         }
     }
 
+    //to only write in one file
     private static void handleSingleFile(String fileName, String basePath, Database database) throws IOException {
         String readingFile = fileName + ".in";
         String outFile = fileName + ".out";
@@ -36,6 +38,7 @@ public class Main {
         processCommands(commands, basePath, readingFile, outFile, database);
     }
 
+    //multiple files to manage
     private static void handleMultipleFiles(String[] args, String basePath, Database database) throws IOException {
         List<String> filePaths = new ArrayList<>();
 
@@ -44,7 +47,7 @@ public class Main {
         }
 
         for (String filePath : filePaths) {
-            //System.out.println("Processing file: " + filePath);
+            //readinf the files and processing the commands
             String readingFile = filePath + ".in";
             String outFile = filePath + ".out";
 
@@ -55,11 +58,13 @@ public class Main {
 
     private static List<String> readCommands(String filePath) throws IOException {
         List<String> lines = Files.readAllLines(Paths.get(filePath));
+        //removing the first line
         return lines.subList(1, lines.size());
     }
 
     private static void processCommands(List<String> commands, String basePath, String readingFile, String OutFile, Database database) {
         for (String command : commands) {
+            //separating the commands by |
             String[] parts = command.split("\\|");
             String operation = parts[0].trim();
 

@@ -1,11 +1,12 @@
-package commands.groupsManagement;
+package parsers;
 
 import org.example.persons.Person;
 
 import static org.example.persons.PersonFactory.createPerson;
 
-public class PersonParser {
-    public static Person parsePerson(String[] parts) {
+public class PersonParsingStrategy implements ParsingStrategy<Person> {
+    @Override
+    public Person parse(String[] parts) {
         String surname = parts[1];
         String name = parts[2];
         String job = parts[3];

@@ -32,7 +32,7 @@ public class Group {
 
     public void addGuide(Professor guide, Museum museum) {
         this.guide = guide;
-
+        //new guide to notify
         if(museum != null)
             museum.registerObserver(guide);
     }
@@ -50,6 +50,7 @@ public class Group {
     }
 
     public void resetGuide(Museum museum) {
+        //removing the guide to not notify it
         if(museum != null)
             museum.removeObserver(this.guide);
         this.guide = null;

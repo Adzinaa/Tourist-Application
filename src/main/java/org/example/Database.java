@@ -19,11 +19,13 @@ public class Database {
     //for singletone
     public static synchronized Database getInstance() {
         if (databaseInstance == null) {
+            //no database=> we create one
             databaseInstance = new Database();
         }
         return databaseInstance;
     }
 
+    //for every new test a new instance
     public static synchronized void resetInstance() {
         databaseInstance = null;
     }
@@ -53,21 +55,17 @@ public class Database {
     }
 
     public Museum getMuseumByCode(long code) {
-        for (Museum museum : museums) {
-            if (museum.getCode() == code) {
-                return museum;
-            }
-        }
-        return null;
+        return museums.stream()
+                .filter(museum -> museum.getCode() == code)
+                .findFirst()
+                .orElse(null);
     }
 
     public Group getGroupByMuseumCode(Integer museumCode) {
-        for (Group group : groups) {
-            if (group.getMuseumCode().equals(museumCode)) {
-                return group;
-            }
-        }
-        return null;
+        return groups.stream()
+                .filter(group -> group.getMuseumCode().equals(museumCode))
+                .findFirst()
+                .orElse(null);
     }
 
 }

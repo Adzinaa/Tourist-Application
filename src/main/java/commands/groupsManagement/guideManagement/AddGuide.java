@@ -15,6 +15,7 @@ public class AddGuide extends BaseCommand {
     protected void handleGroupNotFound(BufferedWriter writer, Integer museumCode,
                                        String timeTable, Person person,
                                        Group mainGroup, Database database) throws Exception {
+
         //creating a new group and adding it to the database
         mainGroup = new Group(museumCode, timeTable);
         database.addGroup(mainGroup);

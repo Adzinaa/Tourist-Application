@@ -14,18 +14,19 @@ import java.nio.file.StandardOpenOption;
 public class AddEvent implements Command {
     @Override
     public void execute(String[] parts, String basePath, String readingFile, String outfile, Database database) {
+        //getting the filepath and the instance from the database
         Path outPath = Paths.get(outfile);
-        database = Database.getInstance();
 
+        //getting the message and ther museum code
         Integer museumCode = Integer.parseInt(parts[1].trim());
         String eventMessage = parts[2];
 
+        //getting the museum and the group to notify
         Museum museum = database.getMuseumByCode(museumCode);
         Group group = database.getGroupByMuseumCode(museumCode);
 
         try (BufferedWriter writer = Files.newBufferedWriter
-                (outPath, StandardOpenOption.CREATE,
-                        StandardOpenOption.APPEND)) {
+                (outPath, StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
             museum.addEvent(eventMessage, group, writer);
 
         }catch (IOException ex) {

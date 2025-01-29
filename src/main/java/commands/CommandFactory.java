@@ -15,7 +15,6 @@ public class CommandFactory {
     private static final Map<String, Command> commands = new HashMap<>();
 
     static {
-        //NU UOIDAT SA SCHIMBI GRADLE.BUILD CA L AI SCHIMBATTTT
         commands.put("ADD MUSEUM", new AddMuseum());
         commands.put("ADD GUIDE", new AddGuide());
         commands.put("ADD MEMBER", new AddMember());

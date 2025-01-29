@@ -10,66 +10,31 @@ public class Location {
     private Integer latitude;
     private Integer longitude;
 
-    public Location(String county, Integer sirutaCode) {
+    public Location(String county, Integer sirutaCode, String locality,
+                    String adminUnit, String address, String latitude, String longitude) {
         this.county = county;
         this.sirutaCode = sirutaCode;
+        this.locality = locality;
+        this.adminUnit = adminUnit;
+        this.address = address;
+        this.latitude = parseLatitude(latitude);
+        this.longitude = parseLongitude(longitude);
     }
 
-    // Getters
-    public String getCounty() {
-        return county;
-    }
-
-    public Integer getSirutaCode() {
-        return sirutaCode;
-    }
-
-    public String getLocality() {
-        return locality;
-    }
-
-    public String getAdminUnit() {
-        return adminUnit;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public Integer getLatitude() {
-        return latitude;
-    }
-
-    public Integer getLongitude() {
-        return longitude;
-    }
-
-    public void setLocality(String locality) {
-        if(locality != null)
-            this.locality = locality;
-    }
-
-    public void setAdminUnit(String adminUnit) {
-        if(adminUnit != null)
-            this.adminUnit = adminUnit;
-    }
-
-    public void setAddress(String address) {
-        if(address != null)
-            this.address = address;
-    }
-
-    public void setLatitude(String latitude) {
+    //parsing the longitude and latitude for betterhandling of the data
+    public Integer parseLatitude(String latitude) {
         if(latitude != null) {
             latitude = latitude.replace(",", "");
             this.latitude = Integer.valueOf(latitude.trim());
         }
+        return this.latitude;
     }
 
-    public void setLongitude(String longitude) {
+    public Integer parseLongitude(String longitude) {
         if(longitude != null) {
             longitude = longitude.replace(",", "");
             this.longitude = Integer.valueOf(longitude.trim());
         }
+        return this.longitude;
     }
 }
