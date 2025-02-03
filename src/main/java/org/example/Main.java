@@ -1,6 +1,6 @@
 package org.example;
 
-import commands.CommandFactory;
+import commands.CommandDispatcher;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -47,7 +47,7 @@ public class Main {
         }
 
         for (String filePath : filePaths) {
-            //readinf the files and processing the commands
+            //reading the files and processing the commands
             String readingFile = filePath + ".in";
             String outFile = filePath + ".out";
 
@@ -64,11 +64,11 @@ public class Main {
 
     private static void processCommands(List<String> commands, String basePath, String readingFile, String OutFile, Database database) {
         for (String command : commands) {
-            //separating the commands by |
+            //separating the commands by | separator
             String[] parts = command.split("\\|");
             String operation = parts[0].trim();
 
-            CommandFactory.executeCommand(operation, parts, basePath, readingFile, OutFile, database);
+            CommandDispatcher.executeCommand(operation, parts, basePath, readingFile, OutFile, database);
         }
     }
 

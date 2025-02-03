@@ -11,7 +11,7 @@ import org.example.Database;
 import java.util.HashMap;
 import java.util.Map;
 
-public class CommandFactory {
+public class CommandDispatcher {
     private static final Map<String, Command> commands = new HashMap<>();
 
     static {

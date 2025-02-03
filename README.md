@@ -1,38 +1,42 @@
-# Proiect 2025 - Aplicatie Turistica
+# Project 2025 - Tourist Application
 
-**Scop**: gestionarea unui set de muzee si itinerariul lor si coordonarea grupurilor
+**Purpose**: managing a set of museums and their itineraries and coordinating groups
 
-## Design Patterns Folosite
-- **Design Pattern Singleton**:
-  - implementat in cadrul clasei _Database_ 
-  - _Scop_: 
-    - prevenirea unei instantieri multiple
-- **Design Pattern Observer**:
-  - implementat in cadrul clasei _Muzeu_
-  - _Scop_: 
-    - gestionarea notificarilor legate de evenimentele din muzeu
-    - toti ghizii care sunt inregistrati ca "observers" o sa fie anuntati de evenimentele din cadrul muzeului din care fac parte
-- **Design Pattern Factory**:
-  - folosit in cadrul multiplor clase
-  - implementat in _PersonFactory_
-  - _Scop_:
-    - crearea obiectelor de tip Persons intr un mod flexibil
-    - lizibilitate in cod
-    - de cate ori de adauga o noua persoana(AddGuide/AddMember) creez o noua instanta a persoanei pe baza valorii atribuite parametrului job(profesor/student)
-  - implementat in _CommandFactory_
-  - _Scop_:
-    - crearea obiectelor de tip Command flexibil
-    - adaugarea cu usurinta a unei noi comenzi si implementarea ei conform inputului, fara a necesita modificarea codului existent
-- **Design Pattern Command:**
-  - implementat in cadrul clasei _BaseCommand_, si interfata _Command_
-  - _Scop_:
-    - definirea unei interfate comune pentru toate comenzile
-    - fiecare comanda specifica(AddGuide, AddMember etc.) extinde aceeasi clasa si implementeaza logica sa proprie, dar urmeaza aceeasi structura
-    -  separarea logicii de executie a comenzilor de restul aplicatiei, permitand extinderea ei cu usurinta
-    - se foloseste de interfata Command si de clasa abstracta BaseCommand pentru modelarea comenzilor
-- **Design Pattern Strategy:**
-  - implementat in pachetul _parsers_
-  - _Scop_ :
-    - definirea unei strategii de parsare flexibila a datelor
-    - permite modificarea cu usurinta a unui comportament de parsare
-    - fiecare strategie implementeaza interfata _ParsingStrategy_ si contine logica specifica de parsare pentru un tip de obiect(museum, location, person)
+## Functionality
+- Each museum has its own itinerary, which must be followed.
+- Groups of 10 people are formed, and each group is assigned a guide.
+- Members can be added or removed from groups.
+- Guides can be replaced, but the guide must always be a professor; otherwise, an error will occur.
+- Each museum is stored in a database that manages all of them.
+- The database ensures that no multiple instances of museums exist.
+- If the timetable of a specific museum is changed, all guides will be notified.
+## Design Patterns Used
+- **Singleton Design Pattern**:
+  - implemented in the _Database_ class
+  - _Purpose_:
+    - prevent multiple instances
+- **Observer Design Pattern**:
+  - implemented in the _Museum_ class
+  - _Purpose_:
+    - managing notifications related to events in the museum
+    - all guides registered as "observers" will be notified of events happening in the museum they belong to
+- **Factory Design Pattern**:
+  - used in several classes
+  - implemented in _PersonFactory_
+  - _Purpose_:
+    - create Person objects in a flexible manner
+    - readability in the code
+    - whenever a new person is added (AddGuide/AddMember), a new instance of the person is created based on the value assigned to the job parameter (teacher/student)
+- **Command Design Pattern**:
+  - implemented in the _BaseCommand_ class and the _Command_ interface
+  - _Purpose_:
+    - defines a common interface for all commands
+    - each command (AddGuide, AddMember, etc.) extends the same class and implements its own logic, but follows the same structure
+    - separating the command execution logic from the rest of the application, allowing easy expansion
+    - uses the Command interface and the BaseCommand abstract class for modeling commands
+- **Strategy Design Pattern**:
+  - implemented in the _parsers_ package
+  - _Purpose_:
+    - define a flexible strategy for parsing data
+    - allows easy modification of parsing behavior
+    - each strategy implements the _ParsingStrategy_ interface and contains specific parsing logic for a type of object (museum, location, person)

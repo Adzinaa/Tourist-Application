@@ -31,13 +31,13 @@ public class AddMuseum implements Command {
 
         }
 
-    //writing the museum's data
+        //writing the museum's data
         private void writeMuseumToFile(Museum museum, Path outPath) {
             try (BufferedWriter writer = getWriter(outPath)) {
                 writer.write(museum.toString());
                 writer.newLine();
             } catch (IOException e) {
-                System.out.println("ERROR addmuseum");
+                System.out.println("ERROR addmuseum - writeMuseumToFile");
             }
         }
 
@@ -50,7 +50,7 @@ public class AddMuseum implements Command {
                 writer.newLine();
 
             } catch (IOException ex) {
-                System.out.println("error at ADDMUSEUM");
+                System.out.println("ERROR addmuseum - handleParsingException");
             }
         }
 

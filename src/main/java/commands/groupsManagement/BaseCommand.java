@@ -15,13 +15,14 @@ import java.nio.file.StandardOpenOption;
 
 public abstract class BaseCommand implements Command {
 
+    //for parsing
+    ParserContext<Person> context = new ParserContext<>(new PersonParsingStrategy());
+
     @Override
     public final void execute(String[] parts, String basePath,
                               String readingFile, String outfile, Database database) {
         //output file and it s path
         Path outPath = Paths.get(outfile);
-
-        ParserContext<Person> context = new ParserContext<>(new PersonParsingStrategy());
 
         Integer museumCode = Integer.parseInt(parts[9].trim());
         String timeTable = parts[10];
@@ -62,13 +63,11 @@ public abstract class BaseCommand implements Command {
                                             Person person, Database database) throws Exception;
 
     //for better file handling
-
     private BufferedWriter createBufferedWriter(Path outPath) throws Exception {
         return Files.newBufferedWriter(outPath, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
     }
 
     //searching a group in the database by museumcode and timetable
-
     private Group findGroup(Database database, Integer museumCode, String timeTable) {
         return database.getGroups().stream()
                 .filter(group -> group.getMuseumCode().equals(museumCode) &&
