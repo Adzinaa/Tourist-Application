@@ -1,5 +1,5 @@
 package org.example;
 
-public interface Observer {
-    void update(String message);
+public interface Observer<T> {
+    void update(T message);
 }

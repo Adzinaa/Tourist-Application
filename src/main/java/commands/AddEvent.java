@@ -17,7 +17,7 @@ public class AddEvent implements Command {
         //getting the filepath and the instance from the database
         Path outPath = Paths.get(outfile);
 
-        //getting the message and ther museum code
+        //getting the message and the museum code
         Integer museumCode = Integer.parseInt(parts[1].trim());
         String eventMessage = parts[2];
 

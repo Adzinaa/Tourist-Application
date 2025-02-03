@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Museum implements Subject{
+public class Museum implements Subject<String>{
     String name;
     long code;
     long supervisorCode;
@@ -78,6 +78,7 @@ public class Museum implements Subject{
     public void addEvent(String organizerMessage, Group group, BufferedWriter writer) throws IOException {
         String message = String.format("To: %s ## Message: %s (%d) %s",
                 group.getGuide().getEmail(), name, code, organizerMessage);
+
         notifyObservers(message, writer);
     }
 

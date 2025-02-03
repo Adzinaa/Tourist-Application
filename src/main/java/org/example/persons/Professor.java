@@ -2,7 +2,7 @@ package org.example.persons;
 
 import org.example.Observer;
 
-public class Professor extends Person implements Observer {
+public class Professor extends Person implements Observer<String> {
     int experience;
     String school;
 
